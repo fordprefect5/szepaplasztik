@@ -1,0 +1,21 @@
+{
+  "title_hu": "SZ-H120 kerekes hulladékgyűjtő",
+  "title_en": "SZ-H120 wheelie bin",
+  "code": "SZ-H120",
+  "category": "kukak",
+  "images": [
+    "/uploads/kuka-zold.svg"
+  ],
+  "short_hu": "120 literes kerekes kuka, szabványos ürítőfejjel.",
+  "short_en": "120-litre wheelie bin with standard lifting comb.",
+  "description_hu": "UV-álló, ütésálló hulladékgyűjtő edény, amely minden szabványos ürítőgéppel kompatibilis.",
+  "description_en": "UV- and impact-resistant waste bin, compatible with all standard emptying machines.",
+  "dimensions": "480 × 555 × 930 mm",
+  "weight": "9 kg",
+  "volume": "120 l",
+  "material": "HDPE",
+  "colors_hu": "zöld, szürke, kék, sárga",
+  "colors_en": "green, grey, blue, yellow",
+  "price": 13900,
+  "order": 1
+}

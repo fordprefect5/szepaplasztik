@@ -1,0 +1,22 @@
+{
+  "title_hu": "Kézi sztreccsfólia 23 µm",
+  "title_en": "Hand stretch film 23 µm",
+  "code": "SZ-F23",
+  "category": "foliak",
+  "images": [
+    "/uploads/folia.svg"
+  ],
+  "short_hu": "Átlátszó kézi sztreccsfólia raklapok rögzítéséhez.",
+  "short_en": "Clear hand stretch film for securing pallets.",
+  "description_hu": "Erős tapadású, nagy nyújthatóságú fólia kézi csomagoláshoz.",
+  "description_en": "High-cling, high-stretch film for manual wrapping.",
+  "dimensions": "500 mm × 300 m",
+  "weight": "2,5 kg / tekercs",
+  "material": "LLDPE",
+  "colors_hu": "átlátszó",
+  "colors_en": "clear",
+  "price": 2290,
+  "price_note_hu": "+ ÁFA / tekercs",
+  "price_note_en": "+ VAT / roll",
+  "order": 1
+}

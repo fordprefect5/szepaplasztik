@@ -1,0 +1,24 @@
+{
+  "title_hu": "SZ-R10 áttört rekesz",
+  "title_en": "SZ-R10 perforated crate",
+  "code": "SZ-R10",
+  "category": "rekeszek",
+  "images": [
+    "/uploads/rekesz-kek.svg"
+  ],
+  "short_hu": "Szellőző falú, rakható rekesz gyümölcs és zöldség tárolására.",
+  "short_en": "Ventilated, stackable crate for fruit and vegetables.",
+  "description_hu": "Az SZ-R10 rekesz áttört oldalfalai biztosítják a termény szellőzését. Megerősített alja és peremei miatt rakott állapotban is stabil.\n\n- Egymásba rakható\n- Könnyen mosható\n- Élelmiszerrel érintkezhet",
+  "description_en": "The perforated sides of the SZ-R10 crate keep produce ventilated. Its reinforced base and rims keep it stable when stacked.\n\n- Stackable\n- Easy to wash\n- Food-contact approved",
+  "dimensions": "600 × 400 × 150 mm",
+  "weight": "1,2 kg",
+  "volume": "28 l",
+  "load_capacity": "20 kg",
+  "material": "HDPE",
+  "colors_hu": "kék, zöld, piros",
+  "colors_en": "blue, green, red",
+  "food_safe": true,
+  "price": 1490,
+  "featured": true,
+  "order": 1
+}

@@ -1,0 +1,24 @@
+{
+  "title_hu": "SZ-K600 nagykonténer",
+  "title_en": "SZ-K600 bulk container",
+  "code": "SZ-K600",
+  "category": "kontenerek",
+  "images": [
+    "/uploads/kontener-szurke.svg"
+  ],
+  "short_hu": "600 literes, raklapméretű tárolókonténer.",
+  "short_en": "600-litre pallet-sized storage container.",
+  "description_hu": "Targoncával és békával is mozgatható, rakható nagykonténer ömlesztett áruhoz.",
+  "description_en": "Stackable bulk container for loose goods, movable by forklift or pallet truck.",
+  "dimensions": "1200 × 1000 × 760 mm",
+  "weight": "38 kg",
+  "volume": "600 l",
+  "load_capacity": "500 kg",
+  "material": "HDPE",
+  "colors_hu": "szürke",
+  "colors_en": "grey",
+  "food_safe": true,
+  "price": 64900,
+  "featured": true,
+  "order": 1
+}

@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import ProductCard from '../components/ProductCard.astro';
+import home from '../data/home.json';
+import { ui, path, pick, otherLang, type Lang } from '../i18n';
+import { getCategories, getProducts } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const categories = await getCategories();
+const products = await getProducts();
+const featured = products.filter((p) => p.data.featured).slice(0, 8);
+const count = (id: string) => products.filter((p) => p.data.category === id).length;
+const catName = (id: string) => { const c = categories.find((c) => c.id === id); return c ? pick(c.data, 'name', lang) : ''; };
+const heroImages = categories.slice(0, 2).map((c) => c.data.image).filter(Boolean);
+---
+<Base lang={lang} alt={path(otherLang(lang), 'home')} active="home">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <h1>{pick(home, 'hero_title', lang)}</h1>
+        <p>{pick(home, 'hero_text', lang)}</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href={path(lang, 'quote')}>{t.heroCta}</a>
+          <a class="btn btn-ghost" href={path(lang, 'products')}>{t.heroSecondary}</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">{heroImages.map((src) => <img src={src} alt="" width="400" height="300" />)}</div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <h2>{t.uspTitle}</h2>
+      <div class="usps">
+        {t.usps.map((u, i) => (
+          <div class="usp"><div class="usp-icon">{i + 1}</div><h3>{u.title}</h3><p>{u.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>{t.categoriesTitle}</h2><a href={path(lang, 'products')}>{t.allProducts} →</a></div>
+      <div class="grid">{categories.map((c) => <CategoryCard category={c} count={count(c.id)} lang={lang} />)}</div>
+    </div>
+  </section>
+
+  {featured.length > 0 && (
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-head"><h2>{t.featuredTitle}</h2><a href={path(lang, 'products')}>{t.allProducts} →</a></div>
+        <div class="grid">{featured.map((p) => <ProductCard product={p} lang={lang} categoryName={catName(p.data.category)} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <h2>{t.sectorsTitle}</h2>
+      <div class="sectors">{t.sectors.map((s) => <span>{s}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <div><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div>
+        <a class="btn btn-accent" href={path(lang, 'quote')}>{t.heroCta}</a>
+      </div>
+    </div>
+  </section>
+</Base>

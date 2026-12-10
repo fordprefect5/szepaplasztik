@@ -1,0 +1,23 @@
+{
+  "title_hu": "SZ-KF összecsukható konténer",
+  "title_en": "SZ-KF foldable container",
+  "code": "SZ-KF",
+  "category": "kontenerek",
+  "images": [
+    "/uploads/kontener-kek.svg"
+  ],
+  "short_hu": "Üresen összecsukható, helytakarékos konténer.",
+  "short_en": "Space-saving container that folds when empty.",
+  "description_hu": "Összecsukva térfogata a negyedére csökken, így a visszaszállítás költsége jelentősen kisebb.",
+  "description_en": "Folded it takes a quarter of its volume, greatly reducing return transport costs.",
+  "dimensions": "1200 × 800 × 790 mm",
+  "weight": "42 kg",
+  "volume": "550 l",
+  "load_capacity": "500 kg",
+  "material": "PP",
+  "colors_hu": "kék",
+  "colors_en": "blue",
+  "food_safe": false,
+  "price": null,
+  "order": 2
+}

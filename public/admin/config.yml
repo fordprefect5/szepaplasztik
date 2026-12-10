@@ -1,0 +1,149 @@
+# Decap CMS configuration – the admin page at /admin/
+# Docs: https://decapcms.org/docs/configuration-options/
+
+backend:
+  name: github
+  repo: OWNER/szepaplasztik # TODO: the GitHub repository (owner/name) once it exists
+  branch: main
+  # Login through Netlify's GitHub OAuth (enable it under Netlify → Site → Access & security → OAuth).
+  base_url: https://api.netlify.com
+  commit_messages:
+    create: 'Új {{collection}}: {{slug}}'
+    update: 'Módosítás {{collection}}: {{slug}}'
+    delete: 'Törlés {{collection}}: {{slug}}'
+    uploadMedia: 'Feltöltés: {{path}}'
+    deleteMedia: 'Törlés: {{path}}'
+
+# For local editing: run `npm run cms` next to `npm run dev`, then open http://localhost:4321/admin/
+local_backend: true
+
+locale: hu
+site_url: https://www.szepaplasztik.hu
+display_url: https://www.szepaplasztik.hu
+logo_url: /favicon.svg
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: products
+    label: Termékek
+    label_singular: Termék
+    folder: src/content/products
+    format: json
+    extension: json
+    create: true
+    slug: '{{fields.code}}-{{fields.title_hu}}'
+    identifier_field: title_hu
+    summary: '{{title_hu}}'
+    sortable_fields: ['title_hu', 'code', 'category', 'order']
+    view_groups:
+      - label: Kategória
+        field: category
+    fields:
+      - { label: 'Megnevezés (magyar)', name: title_hu, widget: string }
+      - { label: 'Megnevezés (angol)', name: title_en, widget: string }
+      - { label: 'Cikkszám', name: code, widget: string, required: false }
+      - label: 'Kategória'
+        name: category
+        widget: relation
+        collection: categories
+        value_field: '{{slug}}'
+        search_fields: ['name_hu']
+        display_fields: ['name_hu']
+      - label: 'Képek'
+        name: images
+        widget: list
+        required: false
+        hint: 'Az első kép jelenik meg a listákban.'
+        field: { label: Kép, name: image, widget: image }
+      - { label: 'Rövid leírás (magyar)', name: short_hu, widget: text, required: false }
+      - { label: 'Rövid leírás (angol)', name: short_en, widget: text, required: false }
+      - { label: 'Részletes leírás (magyar)', name: description_hu, widget: markdown, required: false }
+      - { label: 'Részletes leírás (angol)', name: description_en, widget: markdown, required: false }
+      - { label: 'Méretek', name: dimensions, widget: string, required: false, hint: 'pl. 600 × 400 × 150 mm' }
+      - { label: 'Tömeg', name: weight, widget: string, required: false, hint: 'pl. 1,2 kg' }
+      - { label: 'Térfogat', name: volume, widget: string, required: false, hint: 'pl. 28 l' }
+      - { label: 'Teherbírás', name: load_capacity, widget: string, required: false }
+      - { label: 'Anyag', name: material, widget: string, required: false, hint: 'pl. HDPE, PP' }
+      - { label: 'Színek (magyar)', name: colors_hu, widget: string, required: false }
+      - { label: 'Színek (angol)', name: colors_en, widget: string, required: false }
+      - { label: 'Élelmiszeripari', name: food_safe, widget: boolean, default: false, required: false }
+      - { label: 'Ár (Ft, nettó)', name: price, widget: number, value_type: int, required: false, hint: 'Üresen hagyva: „Ár ajánlatkérés alapján”.' }
+      - { label: 'Ár megjegyzés (magyar)', name: price_note_hu, widget: string, required: false, hint: 'Alapértelmezés: „+ ÁFA / db”' }
+      - { label: 'Ár megjegyzés (angol)', name: price_note_en, widget: string, required: false, hint: 'Default: “+ VAT / piece”' }
+      - { label: 'Adatlap (PDF)', name: datasheet, widget: file, required: false }
+      - { label: 'Kiemelt a kezdőlapon', name: featured, widget: boolean, default: false, required: false }
+      - { label: 'Sorrend', name: order, widget: number, value_type: int, default: 100, required: false, hint: 'Kisebb szám = előrébb' }
+
+  - name: categories
+    label: Kategóriák
+    label_singular: Kategória
+    folder: src/content/categories
+    format: json
+    extension: json
+    create: true
+    slug: '{{fields.name_hu}}'
+    identifier_field: name_hu
+    summary: '{{name_hu}}'
+    fields:
+      - { label: 'Név (magyar)', name: name_hu, widget: string }
+      - { label: 'Név (angol)', name: name_en, widget: string }
+      - { label: 'Leírás (magyar)', name: description_hu, widget: text, required: false }
+      - { label: 'Leírás (angol)', name: description_en, widget: text, required: false }
+      - { label: 'Kép', name: image, widget: image, required: false }
+      - { label: 'Sorrend', name: order, widget: number, value_type: int, default: 100, required: false }
+
+  - name: settings
+    label: Oldalak és beállítások
+    files:
+      - name: site
+        label: Cégadatok, elérhetőségek
+        file: src/data/site.json
+        fields:
+          - { label: 'Cégnév', name: company_name, widget: string }
+          - { label: 'Márkanév (logó)', name: brand, widget: string }
+          - { label: 'Szlogen (magyar)', name: tagline_hu, widget: string }
+          - { label: 'Szlogen (angol)', name: tagline_en, widget: string }
+          - { label: 'Székhely', name: office_address, widget: string }
+          - { label: 'Telephely', name: site_address, widget: string, required: false }
+          - { label: 'Telefon', name: phone, widget: string }
+          - { label: 'E-mail', name: email, widget: string }
+          - { label: 'Adószám', name: tax_number, widget: string, required: false }
+          - { label: 'Cégjegyzékszám', name: reg_number, widget: string, required: false }
+          - { label: 'Nyitvatartás (magyar)', name: hours_hu, widget: string, required: false }
+          - { label: 'Nyitvatartás (angol)', name: hours_en, widget: string, required: false }
+          - { label: 'Térkép beágyazási URL (Google Maps → Megosztás → Térkép beágyazása → src)', name: map_embed_url, widget: string, required: false }
+      - name: home
+        label: Kezdőlap
+        file: src/data/home.json
+        fields:
+          - { label: 'Főcím (magyar)', name: hero_title_hu, widget: string }
+          - { label: 'Főcím (angol)', name: hero_title_en, widget: string }
+          - { label: 'Bevezető (magyar)', name: hero_text_hu, widget: text }
+          - { label: 'Bevezető (angol)', name: hero_text_en, widget: text }
+      - name: about
+        label: Rólunk
+        file: src/data/about.json
+        fields:
+          - { label: 'Cím (magyar)', name: title_hu, widget: string }
+          - { label: 'Cím (angol)', name: title_en, widget: string }
+          - { label: 'Szöveg (magyar)', name: body_hu, widget: markdown }
+          - { label: 'Szöveg (angol)', name: body_en, widget: markdown }
+      - name: imprint
+        label: Impresszum
+        file: src/data/imprint.json
+        fields:
+          - { label: 'Szöveg (magyar)', name: body_hu, widget: markdown }
+          - { label: 'Szöveg (angol)', name: body_en, widget: markdown }
+      - name: privacy
+        label: Adatkezelési tájékoztató
+        file: src/data/privacy.json
+        fields:
+          - { label: 'Szöveg (magyar)', name: body_hu, widget: markdown }
+          - { label: 'Szöveg (angol)', name: body_en, widget: markdown }

@@ -1,0 +1,16 @@
+---
+import { ui, path, pick, type Lang } from '../i18n';
+import type { Category } from '../lib/content';
+
+interface Props { category: Category; count: number; lang: Lang }
+const { category, count, lang } = Astro.props;
+const name = pick(category.data, 'name', lang);
+---
+<a class="card" href={path(lang, 'category', category.id)}>
+  <div class="card-img">{category.data.image && <img src={category.data.image} alt={name} loading="lazy" width="400" height="300" />}</div>
+  <div class="card-body">
+    <h3>{name}</h3>
+    <p class="card-text">{pick(category.data, 'description', lang)}</p>
+    <div class="card-foot"><span class="card-meta">{ui[lang].productCount(count)}</span><span aria-hidden="true">→</span></div>
+  </div>
+</a>

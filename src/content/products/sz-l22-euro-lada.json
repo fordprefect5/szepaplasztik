@@ -1,0 +1,24 @@
+{
+  "title_hu": "SZ-L22 Euro láda",
+  "title_en": "SZ-L22 Euro box",
+  "code": "SZ-L22",
+  "category": "ladak",
+  "images": [
+    "/uploads/lada-szurke.svg"
+  ],
+  "short_hu": "Euro-szabványos, rakható láda raktári és ipari használatra.",
+  "short_en": "Euro-standard stackable box for warehouses and industry.",
+  "description_hu": "Az Euro-szabvány szerinti méret miatt hézagmentesen rakható raklapra. Erős, merev falú kivitel.",
+  "description_en": "Its Euro-standard size fits pallets without gaps. Strong, rigid-wall design.",
+  "dimensions": "600 × 400 × 220 mm",
+  "weight": "1,9 kg",
+  "volume": "42 l",
+  "load_capacity": "35 kg",
+  "material": "PP",
+  "colors_hu": "szürke, kék",
+  "colors_en": "grey, blue",
+  "food_safe": false,
+  "price": 2490,
+  "featured": true,
+  "order": 1
+}

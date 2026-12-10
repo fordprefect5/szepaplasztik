@@ -1,0 +1,28 @@
+---
+import { ui, path, pick, formatPrice, type Lang } from '../i18n';
+import type { Product } from '../lib/content';
+
+interface Props { product: Product; lang: Lang; categoryName?: string }
+const { product, lang, categoryName } = Astro.props;
+const t = ui[lang];
+const d = product.data;
+const title = pick(d, 'title', lang);
+---
+<a class="card product-card" href={path(lang, 'product', product.id)}
+  data-category={d.category}
+  data-search={[title, d.code, pick(d, 'short', lang), d.dimensions].join(' ').toLowerCase()}>
+  <div class="card-img">
+    {d.images[0] && <img src={d.images[0]} alt={title} loading="lazy" width="400" height="300" />}
+    {d.food_safe && <span class="badge badge-img">{t.spec.food_safe}</span>}
+  </div>
+  <div class="card-body">
+    {categoryName && <span class="card-meta">{categoryName}</span>}
+    <h3>{title}</h3>
+    {d.dimensions && <span class="card-meta">{d.dimensions}</span>}
+    <div class="card-foot">
+      {typeof d.price === 'number'
+        ? <span class="price">{formatPrice(d.price, lang)} <small>{pick(d, 'price_note', lang) || t.priceNoteDefault}</small></span>
+        : <span class="card-meta">{t.priceOnRequest}</span>}
+    </div>
+  </div>
+</a>

@@ -1,0 +1,18 @@
+---
+// The Hungarian site is the default; visitors whose browser prefers English go to /en/.
+---
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <title>Szepaplasztik</title>
+    <meta http-equiv="refresh" content="0; url=/hu/" />
+    <link rel="canonical" href="/hu/" />
+    <script is:inline>
+      var en = (navigator.languages || [navigator.language]).some(function (l) { return /^en/i.test(l); }) &&
+        !(navigator.languages || [navigator.language]).some(function (l) { return /^hu/i.test(l); });
+      location.replace(en ? '/en/' : '/hu/');
+    </script>
+  </head>
+  <body><a href="/hu/">Magyar</a> · <a href="/en/">English</a></body>
+</html>

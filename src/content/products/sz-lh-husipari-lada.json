@@ -1,0 +1,23 @@
+{
+  "title_hu": "Húsipari láda",
+  "title_en": "Meat industry box",
+  "code": "SZ-LH",
+  "category": "ladak",
+  "images": [
+    "/uploads/lada-feher.svg"
+  ],
+  "short_hu": "Fehér, élelmiszeripari láda hús- és hűtőipari felhasználásra.",
+  "short_en": "White food-grade box for the meat and cold-chain industry.",
+  "description_hu": "Sima belső felületű, könnyen fertőtleníthető láda, amely −30 °C-ig hidegálló.",
+  "description_en": "Smooth inner surface, easy to disinfect, cold-resistant down to −30 °C.",
+  "dimensions": "600 × 400 × 200 mm",
+  "weight": "1,7 kg",
+  "volume": "38 l",
+  "load_capacity": "30 kg",
+  "material": "HDPE",
+  "colors_hu": "fehér",
+  "colors_en": "white",
+  "food_safe": true,
+  "price": null,
+  "order": 3
+}

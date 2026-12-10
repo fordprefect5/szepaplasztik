@@ -1,0 +1,25 @@
+{
+  "title_hu": "SZ-L32 fedeles láda",
+  "title_en": "SZ-L32 box with lid",
+  "code": "SZ-L32",
+  "category": "ladak",
+  "images": [
+    "/uploads/lada-kek.svg"
+  ],
+  "short_hu": "Pántos fedelű, zárható láda szállításhoz.",
+  "short_en": "Lockable box with hinged lid for transport.",
+  "description_hu": "Pántos fedéllel szerelt láda, amely plombával lezárható. Ideális elosztó- és ingázó logisztikához.",
+  "description_en": "Box with a hinged lid that can be sealed. Ideal for distribution and returnable logistics.",
+  "dimensions": "600 × 400 × 320 mm",
+  "weight": "3,1 kg",
+  "volume": "58 l",
+  "load_capacity": "40 kg",
+  "material": "PP",
+  "colors_hu": "kék",
+  "colors_en": "blue",
+  "food_safe": false,
+  "price": 4990,
+  "price_note_hu": "+ ÁFA / db, 50 db felett kedvezmény",
+  "price_note_en": "+ VAT / piece, discount above 50 pieces",
+  "order": 2
+}

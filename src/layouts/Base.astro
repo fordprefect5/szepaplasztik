@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import { ui, path, pick, otherLang, type Lang } from '../i18n';
+import { getCategories } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** URL of the same page in the other language. */
+  alt: string;
+  active?: 'home' | 'about' | 'products' | 'quote' | 'contact';
+}
+
+const { lang, title, description, alt, active } = Astro.props;
+const t = ui[lang];
+const tagline = lang === 'hu' ? site.tagline_hu : site.tagline_en;
+const fullTitle = title ? `${title} | ${site.brand}` : `${site.brand} – ${tagline}`;
+const nav = [
+  { key: 'home', href: path(lang, 'home'), label: t.nav.home },
+  { key: 'about', href: path(lang, 'about'), label: t.nav.about },
+  { key: 'products', href: path(lang, 'products'), label: t.nav.products },
+  { key: 'contact', href: path(lang, 'contact'), label: t.nav.contact },
+] as const;
+const year = new Date().getFullYear();
+const categories = await getCategories();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? tagline} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang={otherLang(lang)} href={new URL(alt, Astro.site)} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'hu' ? 'Ugrás a tartalomra' : 'Skip to content'}</a>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></span>
+        <span><a href={`mailto:${site.email}`}>{site.email}</a></span>
+        <span class="topbar-hours">{lang === 'hu' ? site.hours_hu : site.hours_en}</span>
+      </div>
+    </div>
+    <header class="header">
+      <div class="container header-inner">
+        <a href={path(lang, 'home')} class="logo" aria-label={site.brand}>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="34" height="24" rx="3" fill="var(--c-primary)"/><rect x="7" y="4" width="26" height="10" rx="2" fill="var(--c-accent)"/><rect x="9" y="19" width="22" height="4" rx="2" fill="#fff" opacity=".7"/><rect x="9" y="26" width="22" height="4" rx="2" fill="#fff" opacity=".7"/></svg>
+          <span>{site.brand}</span>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">{t.menu}</button>
+        <nav id="site-nav" class="nav">
+          {nav.map((n) => <a href={n.href} class:list={{ active: active === n.key }}>{n.label}</a>)}
+          <a href={path(lang, 'quote')} class:list={['btn btn-accent btn-sm', { active: active === 'quote' }]}>{t.nav.quote}</a>
+          <a href={alt} class="lang" hreflang={otherLang(lang)} lang={otherLang(lang)}>{otherLang(lang).toUpperCase()}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="footer-brand">{site.brand}</div>
+          <p>{tagline}</p>
+        </div>
+        <div>
+          <h3>{t.nav.products}</h3>
+          <ul class="footer-links">
+            {categories.map((c) => <li><a href={path(lang, 'category', c.id)}>{pick(c.data, 'name', lang)}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>{t.nav.contact}</h3>
+          <p>{site.company_name}<br />{site.office_address}</p>
+          <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© {year} {site.company_name} {t.footer.rights}</span>
+        <span>
+          <a href={path(lang, 'imprint')}>{t.footer.imprint}</a> ·
+          <a href={path(lang, 'privacy')}>{t.footer.privacy}</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.getElementById('site-nav');
+      btn?.addEventListener('click', () => {
+        const open = nav?.classList.toggle('open') ?? false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    </script>
+  </body>
+</html>

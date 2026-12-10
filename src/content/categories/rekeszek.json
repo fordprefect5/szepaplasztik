@@ -1,0 +1,8 @@
+{
+  "name_hu": "Műanyag rekeszek",
+  "name_en": "Plastic crates",
+  "description_hu": "Áttört és zárt falú rekeszek gyümölcshöz, zöldséghez, élelmiszerhez.",
+  "description_en": "Perforated and solid crates for fruit, vegetables and food.",
+  "image": "/uploads/rekesz-zold.svg",
+  "order": 1
+}

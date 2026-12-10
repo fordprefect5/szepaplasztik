@@ -1,0 +1,9 @@
+---
+import ProductView from '../../../views/Product.astro';
+import { getProducts } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getProducts()).map((product) => ({ params: { slug: product.id }, props: { product } }));
+}
+---
+<ProductView lang="hu" product={Astro.props.product} />

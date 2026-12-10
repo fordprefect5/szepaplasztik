@@ -1,0 +1,9 @@
+---
+import Products from '../../../views/Products.astro';
+import { getCategories } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getCategories()).map((c) => ({ params: { category: c.id } }));
+}
+---
+<Products lang="en" categoryId={Astro.params.category} />

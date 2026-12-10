@@ -1,0 +1,24 @@
+{
+  "title_hu": "SZ-R24 gyümölcsös rekesz",
+  "title_en": "SZ-R24 fruit crate",
+  "code": "SZ-R24",
+  "category": "rekeszek",
+  "images": [
+    "/uploads/rekesz-zold.svg"
+  ],
+  "short_hu": "Magasított, áttört rekesz szürethez és betakarításhoz.",
+  "short_en": "Taller perforated crate for harvesting.",
+  "description_hu": "Szüreti és betakarítási munkákhoz tervezett, nagy térfogatú áttört rekesz kényelmes fogantyúkkal.",
+  "description_en": "High-volume perforated crate with comfortable handles, designed for harvesting.",
+  "dimensions": "600 × 400 × 240 mm",
+  "weight": "1,8 kg",
+  "volume": "45 l",
+  "load_capacity": "30 kg",
+  "material": "HDPE",
+  "colors_hu": "zöld",
+  "colors_en": "green",
+  "food_safe": true,
+  "price": 1990,
+  "featured": true,
+  "order": 2
+}

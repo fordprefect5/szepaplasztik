@@ -1,0 +1,21 @@
+{
+  "title_hu": "SZ-H240 kerekes hulladékgyűjtő",
+  "title_en": "SZ-H240 wheelie bin",
+  "code": "SZ-H240",
+  "category": "kukak",
+  "images": [
+    "/uploads/kuka-szurke.svg"
+  ],
+  "short_hu": "240 literes kerekes kuka üzemek és társasházak részére.",
+  "short_en": "240-litre wheelie bin for plants and apartment blocks.",
+  "description_hu": "Nagy űrtartalmú, erős falú kerekes hulladékgyűjtő.",
+  "description_en": "Large, sturdy wheeled waste bin.",
+  "dimensions": "580 × 730 × 1070 mm",
+  "weight": "12 kg",
+  "volume": "240 l",
+  "material": "HDPE",
+  "colors_hu": "szürke, zöld",
+  "colors_en": "grey, green",
+  "price": 17900,
+  "order": 2
+}

@@ -1,0 +1,8 @@
+{
+  "name_hu": "Fóliák",
+  "name_en": "Films",
+  "description_hu": "Sztreccs- és zsugorfóliák rakományrögzítéshez.",
+  "description_en": "Stretch and shrink films for securing loads.",
+  "image": "/uploads/folia.svg",
+  "order": 6
+}

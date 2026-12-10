@@ -1,0 +1,8 @@
+{
+  "name_hu": "Műanyag konténerek",
+  "name_en": "Plastic containers",
+  "description_hu": "Nagy térfogatú, rakodható és összecsukható konténerek.",
+  "description_en": "Large-volume stackable and foldable containers.",
+  "image": "/uploads/kontener-szurke.svg",
+  "order": 4
+}

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { ui, path, otherLang, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = t.contact;
+const items = [
+  [c.office, site.office_address],
+  [c.site, site.site_address],
+  [c.phone, site.phone, `tel:${site.phone.replace(/\s/g, '')}`],
+  [c.email, site.email, `mailto:${site.email}`],
+  [c.hours, lang === 'hu' ? site.hours_hu : site.hours_en],
+  [c.taxNumber, site.tax_number],
+  [c.regNumber, site.reg_number],
+].filter((i) => i[1]);
+---
+<Base lang={lang} title={t.contactTitle} alt={path(otherLang(lang), 'contact')} active="contact">
+  <div class="page-head"><div class="container"><h1>{t.contactTitle}</h1><p>{site.company_name}</p></div></div>
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        {items.map(([label, value, href]) => (
+          <div class="contact-item"><h3>{label}</h3><p>{href ? <a href={href}>{value}</a> : value}</p></div>
+        ))}
+      </div>
+      {site.map_embed_url && <iframe class="map" src={site.map_embed_url} loading="lazy" title="Map" referrerpolicy="no-referrer-when-downgrade"></iframe>}
+      <div class="cta" style="margin-top:2.5rem">
+        <div><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div>
+        <a class="btn btn-accent" href={path(lang, 'quote')}>{t.heroCta}</a>
+      </div>
+    </div>
+  </section>
+</Base>

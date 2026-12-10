@@ -1,0 +1,8 @@
+{
+  "name_hu": "Hulladékgyűjtők",
+  "name_en": "Waste bins",
+  "description_hu": "Kerekes hulladékgyűjtő edények közterületre és üzemekbe.",
+  "description_en": "Wheeled waste bins for public spaces and plants.",
+  "image": "/uploads/kuka-zold.svg",
+  "order": 5
+}

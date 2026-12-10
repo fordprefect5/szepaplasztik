@@ -1,0 +1,23 @@
+{
+  "title_hu": "SZ-P1 műanyag Euro raklap",
+  "title_en": "SZ-P1 plastic Euro pallet",
+  "code": "SZ-P1",
+  "category": "raklapok",
+  "images": [
+    "/uploads/raklap-kek.svg"
+  ],
+  "short_hu": "1200 × 800 mm-es, négy irányból emelhető raklap.",
+  "short_en": "1200 × 800 mm pallet with four-way entry.",
+  "description_hu": "Nedvességálló, szilánkmentes műanyag raklap, amely nem igényel fertőtlenítést vagy hőkezelést.",
+  "description_en": "Moisture-proof, splinter-free plastic pallet that needs no fumigation or heat treatment.",
+  "dimensions": "1200 × 800 × 150 mm",
+  "weight": "14 kg",
+  "load_capacity": "statikus 4000 kg / dinamikus 1000 kg",
+  "material": "HDPE",
+  "colors_hu": "kék, fekete",
+  "colors_en": "blue, black",
+  "food_safe": true,
+  "price": 18900,
+  "featured": true,
+  "order": 1
+}

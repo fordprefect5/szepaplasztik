@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { ui, path, pick, otherLang, type Lang } from '../i18n';
+import { getProducts } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const f = t.form;
+const products = await getProducts();
+---
+<Base lang={lang} title={t.quoteTitle} alt={path(otherLang(lang), 'quote')} active="quote">
+  <div class="page-head">
+    <div class="container"><h1>{t.quoteTitle}</h1><p>{t.quoteIntro}</p></div>
+  </div>
+  <section class="section">
+    <div class="container form-wrap">
+      <!-- Netlify Forms collects the submissions and e-mails them (set up in the Netlify dashboard). -->
+      <form class="form" name="quote" method="POST" action={path(lang, 'thanks')} data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="quote" />
+        <input type="hidden" name="language" value={lang} />
+        <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
+        <label><span>{f.name} <span class="req" title={f.required}>*</span></span><input name="name" required autocomplete="name" /></label>
+        <label>{f.company}<input name="company" autocomplete="organization" /></label>
+        <label><span>{f.email} <span class="req" title={f.required}>*</span></span><input type="email" name="email" required autocomplete="email" /></label>
+        <label>{f.phone}<input type="tel" name="phone" autocomplete="tel" /></label>
+        <label>{f.product}
+          <select name="product" id="quote-product">
+            <option value="">{f.productNone}</option>
+            {products.map((p) => {
+              const withCode = (title: string) => (p.data.code && !title.includes(p.data.code) ? `${p.data.code} – ${title}` : title);
+              return <option value={withCode(p.data.title_hu)} data-id={p.id}>{withCode(pick(p.data, 'title', lang))}</option>;
+            })}
+          </select>
+        </label>
+        <label>{f.quantity}<input name="quantity" inputmode="numeric" /></label>
+        <label class="full">{f.message}<textarea name="message" rows="6"></textarea></label>
+        <label class="check full"><input type="checkbox" name="consent" required /> <span>{f.consent} <a href={path(lang, 'privacy')} target="_blank">{f.consentLink}</a>. <span class="req">*</span></span></label>
+        <div class="full"><button class="btn btn-primary" type="submit">{f.submit}</button></div>
+      </form>
+      <aside class="aside-box">
+        <h3>{t.nav.contact}</h3>
+        <p><strong>{site.company_name}</strong><br />{site.office_address}</p>
+        <p>{t.contact.phone}: <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a><br />{t.contact.email}: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="muted">{lang === 'hu' ? site.hours_hu : site.hours_en}</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Preselect the product when coming from a product page (?product=<id>).
+  const id = new URLSearchParams(location.search).get('product');
+  const select = document.getElementById('quote-product') as HTMLSelectElement | null;
+  if (id && select) {
+    const option = Array.from(select.options).find((o) => o.dataset.id === id);
+    if (option) option.selected = true;
+  }
+</script>

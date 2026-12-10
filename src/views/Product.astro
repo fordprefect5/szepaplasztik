@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { ui, path, pick, otherLang, formatPrice, type Lang } from '../i18n';
+import { getCategories, getProducts, md, type Product } from '../lib/content';
+
+interface Props { lang: Lang; product: Product }
+const { lang, product } = Astro.props;
+const t = ui[lang];
+const d = product.data;
+const title = pick(d, 'title', lang);
+const categories = await getCategories();
+const category = categories.find((c) => c.id === d.category);
+const related = (await getProducts()).filter((p) => p.data.category === d.category && p.id !== product.id).slice(0, 4);
+
+const specs: [string, string][] = [
+  [t.spec.dimensions, d.dimensions],
+  [t.spec.weight, d.weight],
+  [t.spec.volume, d.volume],
+  [t.spec.load_capacity, d.load_capacity],
+  [t.spec.material, d.material],
+  [t.spec.colors, pick(d, 'colors', lang)],
+  [t.spec.food_safe, d.food_safe ? t.yes : ''],
+].filter((row): row is [string, string] => Boolean(row[1]));
+---
+<Base lang={lang} title={title} alt={path(otherLang(lang), 'product', product.id)} active="products" description={pick(d, 'short', lang)}>
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="breadcrumb">
+        <a href={path(lang, 'home')}>{t.breadcrumbHome}</a><span class="sep">/</span>
+        <a href={path(lang, 'products')}>{t.nav.products}</a><span class="sep">/</span>
+        {category && <><a href={path(lang, 'category', category.id)}>{pick(category.data, 'name', lang)}</a><span class="sep">/</span></>}
+        <span>{title}</span>
+      </nav>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container product">
+      <div class="gallery">
+        <div class="gallery-main">{d.images[0] && <img id="gallery-main" src={d.images[0]} alt={title} width="400" height="300" />}</div>
+        {d.images.length > 1 && (
+          <div class="gallery-thumbs">
+            {d.images.map((src, i) => <button type="button" data-src={src} aria-current={i === 0 ? 'true' : 'false'}><img src={src} alt="" /></button>)}
+          </div>
+        )}
+      </div>
+      <div>
+        <h1>{title}</h1>
+        {d.code && <div class="product-code">{t.code}: <strong>{d.code}</strong></div>}
+        <div class="price-box">
+          {typeof d.price === 'number'
+            ? <><div class="muted">{t.price}</div><div class="amount">{formatPrice(d.price, lang)}</div><div class="muted">{pick(d, 'price_note', lang) || t.priceNoteDefault}</div></>
+            : <strong>{t.priceOnRequest}</strong>}
+        </div>
+        {pick(d, 'short', lang) && <p><strong>{pick(d, 'short', lang)}</strong></p>}
+        <div class="prose" set:html={md(pick(d, 'description', lang))} />
+        {specs.length > 0 && (
+          <>
+            <h2>{t.specs}</h2>
+            <table class="specs"><tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
+          </>
+        )}
+        <div class="product-actions">
+          <a class="btn btn-primary" href={`${path(lang, 'quote')}?product=${encodeURIComponent(product.id)}`}>{t.requestQuote}</a>
+          {d.datasheet && <a class="btn btn-outline" href={d.datasheet} download>{t.datasheet}</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section section-soft">
+      <div class="container">
+        <h2>{t.related}</h2>
+        <div class="grid">{related.map((p) => <ProductCard product={p} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  const main = document.getElementById('gallery-main') as HTMLImageElement | null;
+  const thumbs = document.querySelectorAll<HTMLButtonElement>('.gallery-thumbs button');
+  thumbs.forEach((b) => b.addEventListener('click', () => {
+    if (main && b.dataset.src) main.src = b.dataset.src;
+    thumbs.forEach((x) => x.setAttribute('aria-current', String(x === b)));
+  }));
+</script>

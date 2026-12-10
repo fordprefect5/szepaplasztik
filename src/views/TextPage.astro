@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { path, pick, otherLang, type Lang } from '../i18n';
+import { md } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  page: 'about' | 'imprint' | 'privacy';
+  title: string;
+  data: Record<string, unknown>;
+}
+const { lang, page, title, data } = Astro.props;
+---
+<Base lang={lang} title={title} alt={path(otherLang(lang), page)} active={page === 'about' ? 'about' : undefined}>
+  <div class="page-head"><div class="container"><h1>{title}</h1></div></div>
+  <section class="section">
+    <div class="container prose" style="max-width:820px" set:html={md(pick(data, 'body', lang))} />
+  </section>
+</Base>

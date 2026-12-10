@@ -1,0 +1,23 @@
+{
+  "title_hu": "SZ-R32 zárt falú rekesz",
+  "title_en": "SZ-R32 solid-wall crate",
+  "code": "SZ-R32",
+  "category": "rekeszek",
+  "images": [
+    "/uploads/rekesz-piros.svg"
+  ],
+  "short_hu": "Zárt falú, folyadékot is megtartó rekesz.",
+  "short_en": "Solid-wall crate that also holds liquids.",
+  "description_hu": "Zárt oldalfalú és aljú rekesz, amely nedves termékek és apró alkatrészek tárolására is alkalmas.",
+  "description_en": "Crate with solid sides and base, suited for wet products and small parts.",
+  "dimensions": "600 × 400 × 320 mm",
+  "weight": "2,3 kg",
+  "volume": "62 l",
+  "load_capacity": "40 kg",
+  "material": "PP",
+  "colors_hu": "piros, kék, szürke",
+  "colors_en": "red, blue, grey",
+  "food_safe": true,
+  "price": null,
+  "order": 3
+}

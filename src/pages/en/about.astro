@@ -1,0 +1,6 @@
+---
+import TextPage from '../../views/TextPage.astro';
+import data from '../../data/about.json';
+import { pick } from '../../i18n';
+---
+<TextPage lang="en" page="about" title={pick(data, 'title', 'en')} data={data} />

@@ -1,0 +1,22 @@
+{
+  "title_hu": "SZ-P2 higiénikus raklap",
+  "title_en": "SZ-P2 hygienic pallet",
+  "code": "SZ-P2",
+  "category": "raklapok",
+  "images": [
+    "/uploads/raklap-fekete.svg"
+  ],
+  "short_hu": "Zárt felületű raklap élelmiszer- és gyógyszeripari környezetbe.",
+  "short_en": "Closed-deck pallet for food and pharma environments.",
+  "description_hu": "Zárt felső felületű, könnyen tisztítható raklap szigorú higiéniai előírásokhoz.",
+  "description_en": "Easy-to-clean closed-deck pallet for strict hygiene requirements.",
+  "dimensions": "1200 × 1000 × 160 mm",
+  "weight": "18 kg",
+  "load_capacity": "statikus 5000 kg / dinamikus 1500 kg",
+  "material": "HDPE",
+  "colors_hu": "fekete, kék",
+  "colors_en": "black, blue",
+  "food_safe": true,
+  "price": null,
+  "order": 2
+}
