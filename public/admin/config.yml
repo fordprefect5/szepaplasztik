@@ -3,7 +3,7 @@
 
 backend:
   name: github
-  repo: OWNER/szepaplasztik # TODO: the GitHub repository (owner/name) once it exists
+  repo: fordprefect5/szepaplasztik
   branch: main
   # Login through Netlify's GitHub OAuth (enable it under Netlify → Site → Access & security → OAuth).
   base_url: https://api.netlify.com
