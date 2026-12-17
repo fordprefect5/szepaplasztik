@@ -107,7 +107,8 @@ collections:
         file: src/data/site.json
         fields:
           - { label: 'Cégnév', name: company_name, widget: string }
-          - { label: 'Márkanév (logó)', name: brand, widget: string }
+          - { label: 'Márkanév (a logó mellett)', name: brand, widget: string }
+          - { label: 'Logó (kép)', name: logo, widget: image, required: false, hint: 'A fejlécben jelenik meg. Átlátszó hátterű SVG vagy PNG ajánlott. Üresen hagyva csak a márkanév látszik.' }
           - { label: 'Szlogen (magyar)', name: tagline_hu, widget: string }
           - { label: 'Szlogen (angol)', name: tagline_en, widget: string }
           - { label: 'Székhely', name: office_address, widget: string }

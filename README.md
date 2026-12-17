@@ -11,7 +11,7 @@ Open `https://<domain>/admin/`, log in, and edit:
 
 - **Termékek** – products: names (HU/EN), item number, category, pictures, descriptions, specs, price (leave it empty for "Price on request"), PDF datasheet, "featured on the home page", sort order.
 - **Kategóriák** – product categories.
-- **Oldalak és beállítások** – company details and contact data, home page headline, About, Imprint, Privacy notice.
+- **Oldalak és beállítások** – company details, logo and contact data, home page headline, About, Imprint, Privacy notice.
 
 When you click **Publikálás**, the change is saved to the GitHub repository and the host rebuilds the site; it is live in about a minute.
 
@@ -46,4 +46,4 @@ npm run build        # static site into dist/
 - All products, prices and pictures are **samples** (the pictures are simple drawings) – replace them on the admin page.
 - Company data (address, phone, tax number…) in **Cégadatok** and the Imprint.
 - The **privacy notice** text must be written by the company (GDPR).
-- Logo: the box icon in `src/layouts/Base.astro` and `public/favicon.svg`.
+- Logo: the box icon; replace it on the admin page under **Cégadatok** → **Logó (kép)**. The browser tab icon is separate: `public/favicon.svg`.

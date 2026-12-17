@@ -50,7 +50,7 @@ const categories = await getCategories();
     <header class="header">
       <div class="container header-inner">
         <a href={path(lang, 'home')} class="logo" aria-label={site.brand}>
-          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="12" width="34" height="24" rx="3" fill="var(--c-primary)"/><rect x="7" y="4" width="26" height="10" rx="2" fill="var(--c-accent)"/><rect x="9" y="19" width="22" height="4" rx="2" fill="#fff" opacity=".7"/><rect x="9" y="26" width="22" height="4" rx="2" fill="#fff" opacity=".7"/></svg>
+          {site.logo && <img src={site.logo} alt="" />}
           <span>{site.brand}</span>
         </a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">{t.menu}</button>
